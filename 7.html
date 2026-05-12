@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Digital Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#090014,#1b0b3a,#000428);
+color:white;
+overflow-x:hidden;
+}
+
+/* Glitter Background */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(white 1px,transparent 1px);
+background-size:40px 40px;
+opacity:0.2;
+animation:stars 15s linear infinite;
+z-index:-1;
+}
+
+@keyframes stars{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100px);}
+}
+
+/* Glow Effect */
+
+.glow1,.glow2{
+position:fixed;
+border-radius:50%;
+filter:blur(100px);
+opacity:.4;
+z-index:-1;
+}
+
+.glow1{
+width:300px;
+height:300px;
+background:#ff00cc;
+top:-50px;
+left:-50px;
+}
+
+.glow2{
+width:250px;
+height:250px;
+background:#7f5af0;
+bottom:-50px;
+right:-50px;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#ffb6ff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#ff9ff3;
+}
+
+/* Sections */
+
+section{
+padding:90px 10%;
+}
+
+h1{
+text-align:center;
+font-size:52px;
+margin-bottom:40px;
+color:#ffb6ff;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.hero-text{
+flex:1;
+}
+
+.hero-text h2{
+font-size:65px;
+}
+
+.hero-text span{
+color:#ff9ff3;
+}
+
+.hero-text p{
+margin-top:20px;
+font-size:20px;
+color:#ddd;
+}
+
+.btn{
+display:inline-block;
+margin-top:35px;
+padding:15px 35px;
+border-radius:40px;
+background:linear-gradient(to right,#c084fc,#ec4899);
+color:white;
+text-decoration:none;
+transition:.4s;
+box-shadow:0 0 20px #c084fc;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.hero-image img{
+width:300px;
+height:300px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid #ff9ff3;
+box-shadow:0 0 35px #c084fc;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-15px);}
+}
+
+/* About */
+
+.about-box{
+background:rgba(255,255,255,.08);
+padding:45px;
+border-radius:30px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 30px rgba(192,132,252,.3);
+line-height:2;
+font-size:18px;
+}
+
+/* Skills & Projects */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+position:relative;
+overflow:hidden;
+
+background:rgba(255,255,255,.08);
+padding:35px 25px;
+border-radius:28px;
+
+text-align:center;
+
+backdrop-filter:blur(14px);
+
+border:1px solid rgba(255,255,255,.12);
+
+box-shadow:
+0 0 25px rgba(255,182,255,.15),
+inset 0 0 15px rgba(255,255,255,.05);
+
+transition:.5s;
+}
+
+/* Shimmer Effect */
+
+.card::before{
+content:'';
+position:absolute;
+top:-100%;
+left:-40%;
+
+width:80%;
+height:300%;
+
+background:linear-gradient(
+to right,
+transparent,
+rgba(255,255,255,.25),
+transparent
+);
+
+transform:rotate(25deg);
+
+transition:.7s;
+}
+
+.card:hover::before{
+left:120%;
+}
+
+/* Hover */
+
+.card:hover{
+transform:translateY(-12px) scale(1.04);
+
+background:rgba(255,255,255,.12);
+
+box-shadow:
+0 0 30px rgba(255,182,255,.35),
+0 0 60px rgba(255,182,255,.15);
+}
+
+.card h2{
+margin-bottom:15px;
+font-size:24px;
+font-weight:600;
+color:#ffd6ff;
+}
+
+.card p{
+font-size:16px;
+line-height:1.8;
+color:#eee;
+}
+/* Contact */
+
+.contact{
+max-width:550px;
+margin:auto;
+}
+
+input,textarea{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:#1f2937;
+color:white;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:18px;
+border:none;
+border-radius:35px;
+background:linear-gradient(to right,#c084fc,#ec4899);
+color:white;
+font-size:17px;
+cursor:pointer;
+}
+
+/* Links */
+
+.links{
+margin-top:25px;
+text-align:center;
+}
+
+.links a{
+display:block;
+margin-top:10px;
+color:#ffb6ff;
+text-decoration:none;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+padding:25px;
+border-top:1px solid rgba(255,255,255,.1);
+color:#ddd;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero{
+flex-direction:column-reverse;
+text-align:center;
+}
+
+.hero-text h2{
+font-size:45px;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero-image img{
+width:220px;
+height:220px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<!-- Navbar -->
+
+<nav>
+
+<div class="logo">My digital Portfolio</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- Home -->
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h2>Hello I'm <span>Anjeleena Nayak</span></h2>
+
+<p>
+FY BTech CSE (AI & ML) Student | Power BI Analyst |  Smart Adapter
+</p>
+
+<a href="#projects" class="btn">Explore Portfolio</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="c:\Users\Anjeleena Nayak\Downloads\Portfolio image .jpg.jpeg" alt="Portfolio Image">
+
+</div>
+
+</section>
+
+<!-- About -->
+
+<section id="about">
+
+<h1>About Me</h1>
+
+<div class="about-box">
+
+<p>
+Hello! I'm <b>Anjeleena Nayak</b>, a passionate FY BTech CSE (AI & ML) student from MIT Academy of Engineering.<br><br>
+
+I am a creative, hardworking, and enthusiastic learner with a strong interest in web development, data visualization, and modern digital solutions.<br><br>
+
+I enjoy combining creativity with technology to build attractive, user-friendly, and impactful experiences while continuously learning new skills and exploring innovative ideas.<br><br>
+</p>
+
+<p>
+I love combining creativity with technology to build stylish
+digital experiences and AI-based solutions.
+</p>
+
+</div>
+
+</section>
+
+<!-- Skills -->
+
+<section id="skills">
+
+<h1>My Skills</h1>
+
+<div class="grid">
+
+<div class="card"><h2>C</h2></div>
+<div class="card"><h2>Python</h2></div>
+<div class="card"><h2>SQL</h2></div>
+<div class="card"><h2>HTML & CSS</h2></div><br><br>
+<div class="card"><h2>Power BI</h2></div>
+<div class="card"><h2>Data Visualization</h2></div>
+
+</div>
+
+</section>
+
+<!-- Projects -->
+
+<section id="projects">
+
+<h1>Projects</h1>
+
+<div class="grid">
+
+<div class="card">
+<h2>Nurse Calling System</h2>
+<p>Hospital communication and smart alert project.</p>
+</div>
+
+<div class="card">
+<h2>Hospital Dashboard</h2>
+<p>Interactive Power BI dashboard for healthcare data.</p>
+</div>
+
+<div class="card">
+<h2>Water Level Indicator</h2>
+<p>Smart system to monitor and indicate water levels.</p>
+</div>
+
+<div class="card">
+<h2>Digital Portfolio</h2>
+<p>Luxury glittery responsive portfolio website.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+<h1>Contact Me</h1>
+
+<div class="contact">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea rows="5" placeholder="Message"></textarea>
+
+<button>Send Message</button>
+
+<div class="links">
+
+<a href="mailto:202501110060@mitaoe.ac.in">
+📧 202501110060@mitaoe.ac.in
+</a>
+
+<a href="https://github.com/" target="_blank">
+💻 GitHub Profile
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Anjeleena Nayak | Creative Portfolio
+
+</footer>
+
+</body>
+</html>
